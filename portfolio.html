@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nafila TK | Creative Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#190019',
+                        darkPurple: '#281240',
+                        primary: '#822888',
+                        secondary: '#854F90',
+                        accent: '#DFB6B2',
+                        light: '#FBE4D8'
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 3s infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #190019;
+            color: #FBE4D8;
+            overflow-x: hidden;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #DFB6B2 0%, #854F90 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-effect {
+            background: rgba(40, 18, 64, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(130, 40, 136, 0.2);
+        }
+        .skill-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .skill-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+        .hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .timeline-item:nth-child(odd) {
+            align-self: flex-start;
+        }
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #DFB6B2;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #DFB6B2; }
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Animated Background -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-primary/20 blur-3xl animate-pulse-slow"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 rounded-full bg-secondary/20 blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/4 w-60 h-60 rounded-full bg-accent/10 blur-3xl animate-float"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 py-4 glass-effect">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-serif">
+                <span class="text-accent">Nafila</span>
+                <span class="text-light">TK</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-light hover:text-accent transition-colors relative group">
+                    Home
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#about" class="text-light hover:text-accent transition-colors relative group">
+                    About
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#skills" class="text-light hover:text-accent transition-colors relative group">
+                    Skills
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#projects" class="text-light hover:text-accent transition-colors relative group">
+                    Projects
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#contact" class="text-light hover:text-accent transition-colors relative group">
+                    Contact
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
+                </a>
+            </div>
+            <button class="md:hidden text-light">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-16 pb-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="text-4xl md:text-6xl font-bold mb-6">
+                        <h1 class="text-light mb-2">Hello, I'm</h1>
+                        <div class="gradient-text typewriter">Nafila TK</div>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl text-accent mb-6">Frontend Developer & Creative Problem Solver</h2>
+                    <p class="text-lg text-light/80 mb-8 max-w-lg">Crafting digital experiences with React, JavaScript, and modern web technologies. Passionate about creating innovative, user-friendly solutions.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="bg-primary text-light px-6 py-3 rounded-full font-medium hover:bg-purple-700 transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-primary/30">
+                            Explore My Work
+                        </a>
+                        <a href="#contact" class="border-2 border-accent text-accent px-6 py-3 rounded-full font-medium hover:bg-accent hover:text-dark transition-all transform hover:-translate-y-1">
+                            Let's Connect
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center relative">
+                    <div class="relative w-80 h-80">
+                        <!-- Main hexagon -->
+                        <div class="absolute inset-0 hexagon bg-gradient-to-br from-primary to-secondary animate-float"></div>
+                        
+                        <!-- Floating elements -->
+                        <div class="absolute -top-4 -right-4 w-20 h-20 hexagon bg-accent/30 animate-float" style="animation-delay: 1s;"></div>
+                        <div class="absolute -bottom-4 -left-4 w-16 h-16 hexagon bg-primary/40 animate-float" style="animation-delay: 2s;"></div>
+                        
+                        <!-- Content in center -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-code text-6xl text-light mb-4"></i>
+                                <p class="text-light font-medium">Frontend Developer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 font-serif">
+                <span class="gradient-text">About Me</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Personal Info Card -->
+                <div class="glass-effect rounded-2xl p-8 transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="text-center mb-6">
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                            <i class="fas fa-user text-3xl text-light"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-light">Personal Info</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="text-light/70 text-sm">Location</p>
+                                <p class="text-light font-medium">Malappuram, India</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-graduation-cap text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="text-light/70 text-sm">Education</p>
+                                <p class="text-light font-medium">Higher Secondary</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-briefcase text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="text-light/70 text-sm">Current Role</p>
+                                <p class="text-light font-medium">React Developer Intern</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Text -->
+                <div class="lg:col-span-2 glass-effect rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-light mb-6">My Journey</h3>
+                    <div class="space-y-4 text-light/80">
+                        <p>Hello! I'm Nafila TK, a passionate Frontend Developer from Malappuram with expertise in HTML, CSS, JavaScript, React, and Redux.</p>
+                        <p>I've built my skills through consistent self-learning and hands-on experience, currently working as a React Frontend Developer Intern at Bridgeon Solutions.</p>
+                        <p>I recently completed a comprehensive e-commerce project featuring both user and admin interfaces, product management, cart functionality, and more.</p>
+                        <p>Beyond technical skills, I've developed strong communication, presentation, and self-management abilities. I'm deeply passionate about continuous learning and committed to growing both personally and professionally.</p>
+                    </div>
+                    
+                    <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">1+</div>
+                            <div class="text-light/70 text-sm">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">5+</div>
+                            <div class="text-light/70 text-sm">Projects Completed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">3+</div>
+                            <div class="text-light/70 text-sm">Technologies</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">100%</div>
+                            <div class="text-light/70 text-sm">Passion</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 font-serif">
+                <span class="gradient-text">My Skills</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Technical Skills -->
+                <div class="glass-effect rounded-2xl p-6 skill-card">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                            <i class="fas fa-code text-2xl text-light"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-light">Frontend</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">HTML/CSS</span>
+                            <span class="text-accent font-bold">95%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">JavaScript</span>
+                            <span class="text-accent font-bold">90%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">React</span>
+                            <span class="text-accent font-bold">85%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Technologies -->
+                <div class="glass-effect rounded-2xl p-6 skill-card">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-secondary to-primary flex items-center justify-center">
+                            <i class="fas fa-tools text-2xl text-light"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-light">Tools</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Redux</span>
+                            <span class="text-accent font-bold">80%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-secondary h-2 rounded-full" style="width: 80%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Tailwind CSS</span>
+                            <span class="text-accent font-bold">85%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-secondary h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Git</span>
+                            <span class="text-accent font-bold">75%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-secondary h-2 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Skills -->
+                <div class="glass-effect rounded-2xl p-6 skill-card">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-accent to-primary flex items-center justify-center">
+                            <i class="fas fa-users text-2xl text-light"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-light">Professional</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Communication</span>
+                            <span class="text-accent font-bold">90%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Presentation</span>
+                            <span class="text-accent font-bold">85%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Self-Management</span>
+                            <span class="text-accent font-bold">95%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Skills -->
+                <div class="glass-effect rounded-2xl p-6 skill-card">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-2xl text-light"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-light">Learning</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Adaptability</span>
+                            <span class="text-accent font-bold">90%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Problem Solving</span>
+                            <span class="text-accent font-bold">88%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 88%"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="text-light/80">Continuous Learning</span>
+                            <span class="text-accent font-bold">95%</span>
+                        </div>
+                        <div class="w-full bg-darkPurple rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 font-serif">
+                <span class="gradient-text">Featured Projects</span>
+            </h2>
+            
+            <!-- Main Project -->
+            <div class="glass-effect rounded-3xl overflow-hidden mb-16 transform hover:-translate-y-2 transition-all duration-500">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                        <div class="inline-block bg-primary/20 text-accent px-4 py-1 rounded-full text-sm font-medium mb-4">
+                            Featured Project
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-4 text-light">E-Commerce Platform</h3>
+                        <p class="text-light/80 mb-6">A full-featured e-commerce solution with React frontend, JSON Server backend, and Tailwind CSS styling. Includes user and admin interfaces with comprehensive product and order management.</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-lg font-bold mb-3 text-accent">Key Features:</h4>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-accent mr-2"></i>
+                                    <span class="text-light/80 text-sm">Product Catalog</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-accent mr-2"></i>
+                                    <span class="text-light/80 text-sm">Shopping Cart</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-accent mr-2"></i>
+                                    <span class="text-light/80 text-sm">Wishlist</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-accent mr-2"></i>
+                                    <span class="text-light/80 text-sm">Checkout</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-accent mr-2"></i>
+                                    <span class="text-light/80 text-sm">User Management</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check text-accent mr-2"></i>
+                                    <span class="text-light/80 text-sm">Admin Panel</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-primary/30 text-accent px-3 py-1 rounded-full text-sm border border-primary/50">React</span>
+                            <span class="bg-primary/30 text-accent px-3 py-1 rounded-full text-sm border border-primary/50">Redux</span>
+                            <span class="bg-primary/30 text-accent px-3 py-1 rounded-full text-sm border border-primary/50">Tailwind CSS</span>
+                            <span class="bg-primary/30 text-accent px-3 py-1 rounded-full text-sm border border-primary/50">JSON Server</span>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-primary text-light px-5 py-2 rounded-full font-medium hover:bg-purple-700 transition-colors flex items-center">
+                                <i class="fas fa-external-link-alt mr-2"></i>
+                                Live Demo
+                            </a>
+                            <a href="#" class="border-2 border-accent text-accent px-5 py-2 rounded-full font-medium hover:bg-accent hover:text-dark transition-colors flex items-center">
+                                <i class="fab fa-github mr-2"></i>
+                                Source Code
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 bg-gradient-to-br from-primary to-secondary flex items-center justify-center p-8 min-h-96">
+                        <div class="text-center">
+                            <i class="fas fa-shopping-cart text-8xl text-light/80 mb-4"></i>
+                            <p class="text-light font-medium">E-Commerce Platform</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other Projects -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="glass-effect rounded-2xl overflow-hidden transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-primary flex items-center justify-center">
+                        <i class="fas fa-tasks text-5xl text-light"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-light">Task Manager</h3>
+                        <p class="text-light/70 mb-4">Productivity app with drag-and-drop functionality and local storage.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary/30 text-accent px-2 py-1 rounded text-sm border border-primary/50">React</span>
+                            <span class="bg-primary/30 text-accent px-2 py-1 rounded text-sm border border-primary/50">CSS3</span>
+                        </div>
+                        <a href="#" class="text-accent font-medium hover:text-light transition-colors flex items-center">
+                            View Details
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-effect rounded-2xl overflow-hidden transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                        <i class="fas fa-weather-cloudy text-5xl text-light"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-light">Weather Dashboard</h3>
+                        <p class="text-light/70 mb-4">Responsive weather app with forecasts and interactive charts.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary/30 text-accent px-2 py-1 rounded text-sm border border-primary/50">JavaScript</span>
+                            <span class="bg-primary/30 text-accent px-2 py-1 rounded text-sm border border-primary/50">API</span>
+                        </div>
+                        <a href="#" class="text-accent font-medium hover:text-light transition-colors flex items-center">
+                            View Details
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-effect rounded-2xl overflow-hidden transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="h-48 bg-gradient-to-br from-accent to-secondary flex items-center justify-center">
+                        <i class="fas fa-book-reader text-5xl text-light"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-light">Digital Library</h3>
+                        <p class="text-light/70 mb-4">Online library with search, categories, and reading progress.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary/30 text-accent px-2 py-1 rounded text-sm border border-primary/50">React</span>
+                            <span class="bg-primary/30 text-accent px-2 py-1 rounded text-sm border border-primary/50">Firebase</span>
+                        </div>
+                        <a href="#" class="text-accent font-medium hover:text-light transition-colors flex items-center">
+                            View Details
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 font-serif">
+                <span class="gradient-text">Let's Work Together</span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto glass-effect rounded-3xl p-8 md:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6 text-light">Get In Touch</h3>
+                        <p class="text-light/80 mb-8">I'm always open to discussing new opportunities, creative projects, or potential collaborations.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-light">Location</h4>
+                                    <p class="text-light/70">Malappuram, India</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-light">Email</h4>
+                                    <p class="text-light/70">nafila.tk@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-light">Phone</h4>
+                                    <p class="text-light/70">+91 98765 43210</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold mb-4 text-light">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-2xl bg-primary text-light flex items-center justify-center hover:bg-accent hover:text-dark transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-2xl bg-primary text-light flex items-center justify-center hover:bg-accent hover:text-dark transition-colors">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-2xl bg-primary text-light flex items-center justify-center hover:bg-accent hover:text-dark transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-2xl bg-primary text-light flex items-center justify-center hover:bg-accent hover:text-dark transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div>
+                        <form class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-light mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 bg-darkPurple border border-primary/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-light" placeholder="Enter your name">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-light mb-2">Your Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 bg-darkPurple border border-primary/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-light" placeholder="Enter your email">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-light mb-2">Subject</label>
+                                <input type="text" id="subject" class="w-full px-4 py-3 bg-darkPurple border border-primary/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-light" placeholder="Enter subject">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-light mb-2">Your Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-3 bg-darkPurple border border-primary/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-light" placeholder="Enter your message"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary text-light py-3 rounded-xl font-medium hover:bg-accent hover:text-dark transition-colors border border-primary/30">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-primary/20">
+        <div class="container mx-auto px-6 text-center">
+            <p class="mb-4 text-light">© 2023 Nafila TK. All Rights Reserved.</p>
+            <p class="text-light/70">Crafted with passion and attention to detail</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animate elements when they come into view
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fade-in {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in {
+                animation: fade-in 1s ease-out;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
